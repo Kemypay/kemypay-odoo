@@ -1,0 +1,53 @@
+# Runs the Odoo tests of payment_kemypay in a real Odoo 17 and 18 (throwaway PostgreSQL, KemyPay API mocked).
+name: Odoo tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  odoo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        odoo: ['17.0', '18.0']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start PostgreSQL
+        run: |
+          docker network create odoo-test
+          docker run -d --name db --network odoo-test \
+            -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=odoo -e POSTGRES_DB=postgres postgres:16.6-alpine
+          for i in $(seq 1 30); do docker exec db pg_isready -U odoo && break; sleep 2; done
+
+      - name: Install the module and run its tests (Odoo ${{ matrix.odoo }})
+        run: |
+          set -o pipefail
+          docker run --rm --network odoo-test \
+            -v "$PWD/payment_kemypay:/mnt/extra-addons/payment_kemypay:ro" \
+            odoo:${{ matrix.odoo }} \
+            odoo --db_host=db --db_user=odoo --db_password=odoo -d kemypay_test \
+              --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons \
+              -i payment_kemypay --test-tags=/payment_kemypay --stop-after-init --log-level=test \
+            2>&1 | tee odoo.log
+
+      - name: Check the log
+        run: |
+          grep -E "odoo\.addons\.payment_kemypay\.tests" odoo.log | tail -5 || true
+          if grep -E " (ERROR|CRITICAL) " odoo.log; then echo "::error::Odoo reported errors"; exit 1; fi
+          if grep -E "^(FAIL|ERROR):" odoo.log; then echo "::error::A test failed"; exit 1; fi
+          grep -qE "payment_kemypay" odoo.log || { echo "::error::The module was not loaded"; exit 1; }
+          grep -E "tests? .*(ran|run)|Ran [0-9]+ test" odoo.log | tail -3 || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: odoo-${{ matrix.odoo }}-log
+          path: odoo.log
