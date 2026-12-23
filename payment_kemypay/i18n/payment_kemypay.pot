@@ -1,0 +1,94 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_kemypay
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: hi@kemypay.com\n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: KemyPay Team\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: payment_kemypay
+#: model:ir.model.fields.selection,name:payment_kemypay.selection__payment_provider__code__kemypay
+msgid "KemyPay"
+msgstr ""
+
+#. module: payment_kemypay
+#: model:ir.model.fields,field_description:payment_kemypay.field_payment_provider__kemypay_secret_key
+msgid "KemyPay Secret Key"
+msgstr ""
+
+#. module: payment_kemypay
+#: model:ir.model.fields,field_description:payment_kemypay.field_payment_provider__kemypay_webhook_secret
+msgid "KemyPay Webhook Signing Secret"
+msgstr ""
+
+#. module: payment_kemypay
+#: model_terms:ir.ui.view,arch_db:payment_kemypay.payment_provider_form
+msgid "Secret Key"
+msgstr ""
+
+#. module: payment_kemypay
+#: model_terms:ir.ui.view,arch_db:payment_kemypay.payment_provider_form
+msgid "Webhook Signing Secret"
+msgstr ""
+
+#. module: payment_kemypay
+#: model:payment.method,name:payment_kemypay.payment_method_kemypay
+msgid "Crypto or mobile money"
+msgstr ""
+
+#. module: payment_kemypay
+#: code:addons/payment_kemypay/models/payment_provider.py:0
+msgid "This is a publishable key (pk_…). Paste your KemyPay SECRET key (sk_test_… or sk_live_…)."
+msgstr ""
+
+#. module: payment_kemypay
+#: code:addons/payment_kemypay/models/payment_provider.py:0
+msgid "A KemyPay secret key starts with sk_test_ or sk_live_."
+msgstr ""
+
+#. module: payment_kemypay
+#: code:addons/payment_kemypay/models/payment_provider.py:0
+msgid "Use your live secret key (sk_live_…) to enable KemyPay."
+msgstr ""
+
+#. module: payment_kemypay
+#: code:addons/payment_kemypay/models/payment_provider.py:0
+msgid "Use your test secret key (sk_test_…) in test mode."
+msgstr ""
+
+#. module: payment_kemypay
+#: code:addons/payment_kemypay/models/payment_transaction.py:0
+#, python-format
+msgid "KemyPay: the payment page could not be opened (%s). Please try again."
+msgstr ""
+
+#. module: payment_kemypay
+#: code:addons/payment_kemypay/models/payment_transaction.py:0
+msgid "Received data with missing session id."
+msgstr ""
+
+#. module: payment_kemypay
+#: code:addons/payment_kemypay/models/payment_transaction.py:0
+#, python-format
+msgid "No transaction found matching session %s."
+msgstr ""
+
+#. module: payment_kemypay
+#: code:addons/payment_kemypay/models/payment_transaction.py:0
+#, python-format
+msgid "KemyPay received a payment that needs your review (%(method)s, %(status)s): it is on your KemyPay balance. Check it in your KemyPay space before delivering."
+msgstr ""
+
+#. module: payment_kemypay
+#: code:addons/payment_kemypay/models/payment_transaction.py:0
+msgid "The KemyPay payment page expired or was cancelled."
+msgstr ""

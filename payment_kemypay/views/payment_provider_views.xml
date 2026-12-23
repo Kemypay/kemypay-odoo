@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">KemyPay Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <group invisible="code != 'kemypay'">
+                    <field name="kemypay_secret_key" string="Secret Key" password="True"
+                           required="code == 'kemypay' and state != 'disabled'"
+                           placeholder="sk_test_… or sk_live_…"/>
+                    <field name="kemypay_webhook_secret" string="Webhook Signing Secret" password="True"
+                           required="code == 'kemypay' and state != 'disabled'"/>
+                    <div class="text-muted" colspan="2">
+                        In KemyPay → Developers → Webhooks, add the endpoint
+                        <code>https://&lt;your Odoo&gt;/payment/kemypay/webhook</code>
+                        with the events <code>payment_session.*</code>, then paste its signing secret here.
+                    </div>
+                </group>
+            </group>
+        </field>
+    </record>
+
+</odoo>

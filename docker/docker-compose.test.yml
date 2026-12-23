@@ -1,0 +1,26 @@
+# Runs the Odoo tests of payment_kemypay in a throwaway Odoo + PostgreSQL.
+#
+#   ODOO_VERSION=17.0 docker compose -f docker/docker-compose.test.yml run --rm odoo
+#   ODOO_VERSION=18.0 docker compose -f docker/docker-compose.test.yml run --rm odoo
+#   docker compose -f docker/docker-compose.test.yml down -v
+#
+# Pin a dated image tag in CI (for example odoo:17.0-<date>) to make runs reproducible.
+services:
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    tmpfs:
+      - /var/lib/postgresql/data
+  odoo:
+    image: odoo:${ODOO_VERSION:-17.0}
+    depends_on:
+      - db
+    volumes:
+      - ../payment_kemypay:/mnt/extra-addons/payment_kemypay:ro
+    command: >
+      odoo --db_host=db --db_user=odoo --db_password=odoo -d kemypay_test
+      --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+      -i payment_kemypay --test-tags=/payment_kemypay --stop-after-init --log-level=test

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- One payment method: the KemyPay hosted page, crypto first, then mobile money. -->
+    <record id="payment_method_kemypay" model="payment.method">
+        <field name="name">Crypto or mobile money</field>
+        <field name="code">kemypay</field>
+        <field name="sequence">1000</field>
+        <field name="image" type="base64" file="payment_kemypay/static/img/kemypay.png"/>
+        <field name="support_tokenization">False</field>
+        <field name="support_express_checkout">False</field>
+        <field name="support_refund">none</field>
+    </record>
+
+</odoo>
