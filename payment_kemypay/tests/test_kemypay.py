@@ -10,7 +10,7 @@ from odoo.tools import mute_logger
 
 from odoo.addons.payment.tests.http_common import PaymentHttpCommon
 from odoo.addons.payment_kemypay import const
-from odoo.addons.payment_kemypay.kemypay_api import KemyPayClient, generate_test_header
+from odoo.addons.payment_kemypay.kemypay_api import KemyPayClient, generate_test_header, to_reference
 from odoo.addons.payment_kemypay.tests.common import SESSION_ID, WEBHOOK_SECRET, KemyPayCommon
 
 CLIENT = 'odoo.addons.payment_kemypay.kemypay_api.KemyPayClient'
@@ -36,7 +36,7 @@ class TestKemyPay(KemyPayCommon, PaymentHttpCommon):
         self.assertEqual(params['amount'], '49.00')
         self.assertIsInstance(params['amount'], str)
         self.assertEqual(params['currency'], 'USD')
-        self.assertEqual(params['reference'], 'odoo-' + tx.reference)
+        self.assertEqual(params['reference'], to_reference(tx.reference))  # Odoo 18 references contain spaces
         self.assertNotIn('methods', params)  # crypto and mobile money by default
         self.assertEqual(tx.provider_reference, SESSION_ID)
         form = self._extract_values_from_html_form(processing_values['redirect_form_html'])
